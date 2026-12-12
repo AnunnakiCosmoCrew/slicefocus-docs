@@ -11,8 +11,8 @@ SliceFocus is a cross-platform time management app featuring a 24-hour radial sc
 ## Production does not depend on a local machine
 
 The founder's rule for every Luvita repository (2026-12-12): production is as independent of any
-local environment as it can be. It is the Twelve-Factor App approach (dev/prod parity, settings in
-the environment) plus infrastructure as code.
+local environment as it can be. It is the Twelve-Factor App approach (all twelve factors, listed at
+the end of this section) plus infrastructure as code.
 
 Apply each point where it fits this repository. A static site, a library or an app that runs on
 the user's own device has no live server, but its build and release still come from CI. Where a
@@ -38,6 +38,35 @@ states today's setup: work towards the goal and don't break today's setup.
 - A pull request that adds a step only one machine can do (a deploy or release by hand, a setting
   or secret in a local file, a path on one machine, a scheduled job on the Mac) says why in its
   body. The review treats a missing reason as a finding.
+
+### The twelve factors here
+
+All twelve Twelve-Factor rules, one line each for this repository. Where a line above already
+says it, the list points there. This is a documentation repository; its only live part is the
+public pages GitHub Pages builds from it, so the server factors say what holds here instead.
+
+1. **Codebase:** this repository is the one home of SliceFocus's documents (ADRs, specs, legal
+   pages); the app code lives in `SliceFocus` and `SliceFocusFE`, which link here instead of
+   copying a document.
+2. **Dependencies:** there is no package manifest; the public pages are built by GitHub Pages'
+   Jekyll with the `minima` theme named in `_config.yml`. Nothing is assumed from the Mac.
+3. **Config:** there are no secrets; the site's settings (`url`, `baseurl`, `exclude`) are in
+   `_config.yml`.
+4. **Backing services:** none; the documents describe the apps' services but attach to none.
+5. **Build, release, run:** a commit on `main` is the release, and GitHub Pages builds the public
+   pages from it (above). Nothing is edited by hand on the published site.
+6. **Processes:** not a server here: the pages are static files and keep no state.
+7. **Port binding:** not a server here: GitHub Pages serves the pages at the `url` and `baseurl`
+   in `_config.yml`.
+8. **Concurrency:** not a server here: GitHub Pages carries the load.
+9. **Disposability:** not a server here: every page is a static file that any Pages server can
+   serve at any time.
+10. **Dev/prod parity:** what you read in the repository is the Markdown that Pages builds; the
+    build adds only the theme and the `exclude` list from `_config.yml`.
+11. **Logs:** not a server here: the repository keeps no logs, and each workflow's output is in
+    its Actions run.
+12. **Admin processes:** one-off tasks (a new ADR and its row in `adr/README.md`, a data export in
+    `data/`, a legal page change) are commits from this repository, never an edit outside it.
 
 ## Repository Map
 
